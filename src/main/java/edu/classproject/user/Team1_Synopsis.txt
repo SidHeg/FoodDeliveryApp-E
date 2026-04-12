@@ -1,0 +1,11 @@
+Team 1 — User Identity and Roles
+Our team is working on developing the User Identity and Roles module, which is the base for the whole Food Delivery App. All other teams are dependent on our module for the identification of users.
+
+Our User Identity and Roles module is aimed at fulfilling three basic functions: register users with appropriate roles, prevent duplicate accounts, and allow for proper lookup of users based on their ID and/or email.
+
+Our module has been designed to support three different user roles, as specified by the rubric: Customer, Restaurant Owner, and Driver. A Customer is defined as someone who wants to look at different restaurants and order food. A Restaurant Owner is defined as someone who wants to manage their restaurant on our site. A Driver is defined as someone who wants to deliver food.
+
+In terms of user registration, our system ensures that the name and email are provided, the email is normalized to remove spaces and convert to lowercase, and the user does not already exist by checking whether there is already a user with the provided email. After that, we assign a unique ID to the user and save the user’s details.
+For lookups, users can be retrieved by their unique ID or by their email address. If the requested user is not found, instead of returning null, it throws a typed exception, making it easier for other teams to handle it properly.
+
+We use interfaces for our service and repository layers in our module, allowing other teams to depend only on the contract and not our implementation. This keeps dependencies clean and one-way, as required by our project rules.
