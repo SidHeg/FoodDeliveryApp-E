@@ -2,6 +2,10 @@ package edu.classproject.user;
 
 import java.util.Objects;
 
+/**
+ * Domain entity representing a registered user in the food‐delivery system.
+ * Every user has a unique userId, a unique email, a display name, and a role.
+ */
 public class User {
     private final String userId;
     private final String name;
@@ -9,10 +13,10 @@ public class User {
     private final UserRole role;
 
     public User(String userId, String name, String email, UserRole role) {
-        this.userId = userId;
-        this.name = name;
-        this.email = email;
-        this.role = role;
+        this.userId = Objects.requireNonNull(userId, "userId must not be null");
+        this.name = Objects.requireNonNull(name, "name must not be null");
+        this.email = Objects.requireNonNull(email, "email must not be null");
+        this.role = Objects.requireNonNull(role, "role must not be null");
     }
 
     public String userId() {
@@ -41,5 +45,15 @@ public class User {
     @Override
     public int hashCode() {
         return Objects.hash(userId);
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "userId='" + userId + '\'' +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", role=" + role +
+                '}';
     }
 }
