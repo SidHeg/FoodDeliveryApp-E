@@ -166,12 +166,8 @@ All consumers depend only on the `UserService` **interface**, not the `DefaultUs
 
 ## How to Run Tests
 
-```bash
-mvn test -Dtest="edu.classproject.user.*"
-```
-
-Or run all project tests:
-
-```bash
+```powershell
+Set-Location "C:\Users\Sarana Gnanojval\Desktop\OOAD Lab\OOAD_Project\FoodDeliveryApp"
 mvn test
+mvn -q exec:java "-Dexec.mainClass=edu.classproject.bootstrap.DemoApplication"
 ```
