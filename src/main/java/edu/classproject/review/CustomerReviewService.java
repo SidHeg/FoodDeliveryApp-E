@@ -30,13 +30,14 @@ public class CustomerReviewService {
     }
 
     /**
-     * Returns all reviews submitted by the given customer, sorted by
-     * reviewId descending as a stable proxy for submission order.
+     * Returns all reviews submitted by the given customer.
+     *
+     * Note: reviewId is not a reliable proxy for submission order, so this
+     * method returns the repository result without applying a misleading
+     * sort on reviewId.
      */
     public List<Review> getMyReviews(String customerId) {
-        List<Review> reviews = reviewRepository.findByCustomerId(customerId);
-        reviews.sort((a, b) -> b.reviewId().compareTo(a.reviewId()));
-        return reviews;
+        return reviewRepository.findByCustomerId(customerId);
     }
 
     /**
