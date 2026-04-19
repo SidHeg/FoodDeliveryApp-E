@@ -1,7 +1,15 @@
 package edu.classproject.order;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import edu.classproject.common.Money;
 import edu.classproject.common.OrderStatus;
+import edu.classproject.notification.NotificationEvent;
 import edu.classproject.notification.NotificationService;
 import edu.classproject.payment.PaymentResult;
 import edu.classproject.payment.PaymentService;
@@ -10,13 +18,6 @@ import edu.classproject.restaurant.InMemoryRestaurantRepository;
 import edu.classproject.restaurant.MenuItem;
 import edu.classproject.restaurant.Restaurant;
 import edu.classproject.restaurant.RestaurantService;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class DefaultOrderServiceTest {
     private RestaurantService restaurantService;
@@ -87,5 +88,10 @@ class DefaultOrderServiceTest {
         public void notifyUser(String userId, String message) {
             messages.add(userId + ":" + message);
         }
+        @Override
+public void notify(String userId, String orderId, NotificationEvent event) {
+    // no-op for this test
+}
+        
     }
 }
