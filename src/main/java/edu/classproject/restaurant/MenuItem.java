@@ -8,6 +8,15 @@ public class MenuItem {
     private final Money price;
 
     public MenuItem(String itemId, String name, Money price) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Menu item name cannot be empty");
+        }
+
+        if (price == null || price.amount().signum() <= 0) {
+            throw new IllegalArgumentException("Menu item price must be positive");
+        }
+
         this.itemId = itemId;
         this.name = name;
         this.price = price;
