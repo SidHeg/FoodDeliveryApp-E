@@ -24,6 +24,25 @@ Framework-free Java starter for an Object Oriented Analysis and Design mini-proj
 - Full 17-team split and acceptance criteria:
   - `docs/TEAM_MODULE_SPLIT.md`
 
+## Team 5: Search and Discovery (edu.classproject.search)
+- Public contract:
+  - `SearchService#searchRestaurants(String query)` returns `List<SearchResult>`.
+- Behavior:
+  - Case-insensitive restaurant-name matching.
+  - Returns empty list for null/blank queries and no-match scenarios.
+  - Deterministic ranking and sorting:
+    - Ranking rule: `NAME_PREFIX` matches rank above `NAME_CONTAINS` matches.
+    - Stable ordering for ties: case-insensitive restaurant name, then restaurant id.
+- Integration points:
+  - Depends only on `restaurant` module through `RestaurantService#getAllRestaurants()`.
+  - Returns immutable value objects (`SearchResult`) for downstream consumers.
+- Assumptions:
+  - Discovery scope is currently restaurant-name based only.
+  - Query trimming is enabled; leading/trailing whitespace is ignored.
+  - Future ranking extensions (ratings, distance, popularity) can be added without changing `SearchService` interface.
+
+See module diagrams and notes in `docs/search/SEARCH_DISCOVERY.md`.
+
 ## Build and test
 ```bash
 mvn test
