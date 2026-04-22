@@ -1,40 +1,43 @@
 package edu.classproject.order;
 
-import edu.classproject.common.Money;
-
+/**
+ * Represents a single item in an order.
+ */
 public class OrderItem {
-    private final String itemId;
-    private final String itemName;
-    private final Money unitPrice;
-    private final int quantity;
 
-    public OrderItem(String itemId, String itemName, Money unitPrice, int quantity) {
+    private final String itemId;
+    private final String name;
+    private final int quantity;
+    private final double unitPrice;
+
+    public OrderItem(String itemId, String name, int quantity, double unitPrice) {
+        if (itemId == null || itemId.isBlank()) {
+            throw new IllegalArgumentException("Item ID must not be blank.");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Item name must not be blank.");
+        }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be greater than zero");
+            throw new IllegalArgumentException("Quantity must be greater than zero.");
+        }
+        if (unitPrice < 0) {
+            throw new IllegalArgumentException("Unit price must not be negative.");
         }
         this.itemId = itemId;
-        this.itemName = itemName;
-        this.unitPrice = unitPrice;
+        this.name = name;
         this.quantity = quantity;
+        this.unitPrice = unitPrice;
     }
 
-    public String itemId() {
-        return itemId;
-    }
+    public String getItemId() { return itemId; }
+    public String getName() { return name; }
+    public int getQuantity() { return quantity; }
+    public double getUnitPrice() { return unitPrice; }
+    public double getSubtotal() { return quantity * unitPrice; }
 
-    public String itemName() {
-        return itemName;
-    }
-
-    public Money unitPrice() {
-        return unitPrice;
-    }
-
-    public int quantity() {
-        return quantity;
-    }
-
-    public Money lineTotal() {
-        return unitPrice.multiply(quantity);
+    @Override
+    public String toString() {
+        return String.format("OrderItem{itemId='%s', name='%s', qty=%d, unitPrice=%.2f}",
+                itemId, name, quantity, unitPrice);
     }
 }
